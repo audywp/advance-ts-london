@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>&#x1f680; Meet 13 &mdash; Advanced TypeScript</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <h1 id="-meet-13--advanced-typescript">🚀 Meet 13 — Advanced TypeScript</h1>
+<p>Materi ini membahas <strong>Advanced TypeScript Types</strong> dengan pendekatan praktis + challenge + jawaban.</p>
+<hr>
+<h2 id="-topics">📚 Topics</h2>
+<ul>
+<li>Generic Type &amp; Interface</li>
+<li>Generic Constraints</li>
+<li>Mapped Types (Utility Types)</li>
+<li>Conditional Types</li>
+<li>ReturnType, Parameters, Awaited</li>
+</ul>
+<hr>
+<h1 id="1--generic-type--interface">1. 🔹 Generic Type &amp; Interface</h1>
+<h2 id="-konsep">🧠 Konsep</h2>
+<p>Generic memungkinkan kita membuat type yang fleksibel &amp; reusable.</p>
+<pre><code class="language-ts"><span class="hljs-keyword">function</span> identity&lt;T&gt;(<span class="hljs-attr">value</span>: T): T {
+  <span class="hljs-keyword">return</span> value;
+}
+</code></pre>
+<h2 id="-contoh-use-case">📦 Contoh Use Case</h2>
+<pre><code class="language-ts"><span class="hljs-keyword">interface</span> <span class="hljs-title class_">ApiResponse</span>&lt;T&gt; {
+  <span class="hljs-attr">data</span>: T;
+  <span class="hljs-attr">status</span>: <span class="hljs-built_in">number</span>;
+}
+</code></pre>
+<hr>
+<h2 id="-challenge">✅ Challenge</h2>
+<p>Buat function:</p>
+<pre><code class="language-ts"><span class="hljs-title function_">wrapInArray</span>(<span class="hljs-number">5</span>); <span class="hljs-comment">// [5]</span>
+<span class="hljs-title function_">wrapInArray</span>(<span class="hljs-string">&#x27;hi&#x27;</span>); <span class="hljs-comment">// [&quot;hi&quot;]</span>
+</code></pre>
+<h3 id="️-jawaban">✔️ Jawaban</h3>
+<pre><code class="language-ts"><span class="hljs-keyword">function</span> wrapInArray&lt;T&gt;(<span class="hljs-attr">value</span>: T): T[] {
+  <span class="hljs-keyword">return</span> [value];
+}
+</code></pre>
+<hr>
+<h1 id="2--generic-constraints">2. 🔹 Generic Constraints</h1>
+<h2 id="-konsep-1">🧠 Konsep</h2>
+<p>Membatasi generic agar hanya menerima tipe tertentu.</p>
+<pre><code class="language-ts"><span class="hljs-keyword">function</span> getLength&lt;T <span class="hljs-keyword">extends</span> { <span class="hljs-attr">length</span>: <span class="hljs-built_in">number</span> }&gt;(<span class="hljs-attr">item</span>: T) {
+  <span class="hljs-keyword">return</span> item.<span class="hljs-property">length</span>;
+}
+</code></pre>
+<hr>
+<h2 id="-challenge-1">✅ Challenge</h2>
+<p>Buat function:</p>
+<ul>
+<li>hanya menerima array</li>
+<li>return element pertama</li>
+</ul>
+<h3 id="️-jawaban-1">✔️ Jawaban</h3>
+<pre><code class="language-ts"><span class="hljs-keyword">function</span> getFirstElement&lt;T&gt;(<span class="hljs-attr">arr</span>: T[]): T {
+  <span class="hljs-keyword">return</span> arr[<span class="hljs-number">0</span>];
+}
+</code></pre>
+<hr>
+<h1 id="3--mapped-types-utility-types">3. 🔹 Mapped Types (Utility Types)</h1>
+<h2 id="-konsep-2">🧠 Konsep</h2>
+<p>Mengubah struktur type dengan cepat.</p>
+<pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">User</span> = {
+  <span class="hljs-attr">id</span>: <span class="hljs-built_in">number</span>;
+  <span class="hljs-attr">name</span>: <span class="hljs-built_in">string</span>;
+  <span class="hljs-attr">email</span>: <span class="hljs-built_in">string</span>;
+};
+</code></pre>
+<h3 id="utility-types">Utility Types:</h3>
+<ul>
+<li><code>Partial&lt;T&gt;</code></li>
+<li><code>Required&lt;T&gt;</code></li>
+<li><code>Readonly&lt;T&gt;</code></li>
+<li><code>Pick&lt;T, K&gt;</code></li>
+<li><code>Omit&lt;T, K&gt;</code></li>
+<li><code>Record&lt;K, T&gt;</code></li>
+</ul>
+<hr>
+<h2 id="-challenge-2">✅ Challenge</h2>
+<pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Product</span> = {
+  <span class="hljs-attr">id</span>: <span class="hljs-built_in">number</span>;
+  <span class="hljs-attr">name</span>: <span class="hljs-built_in">string</span>;
+  <span class="hljs-attr">price</span>: <span class="hljs-built_in">number</span>;
+  <span class="hljs-attr">stock</span>: <span class="hljs-built_in">number</span>;
+};
+</code></pre>
+<h3 id="️-jawaban-2">✔️ Jawaban</h3>
+<pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">ProductCreate</span> = <span class="hljs-title class_">Omit</span>&lt;<span class="hljs-title class_">Product</span>, <span class="hljs-string">&#x27;id&#x27;</span>&gt;;
+
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">ProductUpdate</span> = <span class="hljs-title class_">Partial</span>&lt;<span class="hljs-title class_">Product</span>&gt;;
+
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">ProductPreview</span> = <span class="hljs-title class_">Pick</span>&lt;<span class="hljs-title class_">Product</span>, <span class="hljs-string">&#x27;id&#x27;</span> | <span class="hljs-string">&#x27;name&#x27;</span>&gt;;
+</code></pre>
+<hr>
+<h1 id="4--conditional-types">4. 🔹 Conditional Types</h1>
+<h2 id="-konsep-3">🧠 Konsep</h2>
+<p>Type dengan logika IF ELSE.</p>
+<pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">IsString</span>&lt;T&gt; = T <span class="hljs-keyword">extends</span> <span class="hljs-built_in">string</span> ? <span class="hljs-literal">true</span> : <span class="hljs-literal">false</span>;
+</code></pre>
+<hr>
+<h2 id="-challenge-3">✅ Challenge</h2>
+<p>Buat:</p>
+<pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">IsArray</span>&lt;T&gt;
+</code></pre>
+<h3 id="️-jawaban-3">✔️ Jawaban</h3>
+<pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">IsArray</span>&lt;T&gt; = T <span class="hljs-keyword">extends</span> <span class="hljs-built_in">any</span>[] ? <span class="hljs-literal">true</span> : <span class="hljs-literal">false</span>;
+</code></pre>
+<hr>
+<h1 id="5--returntype-parameters-awaited">5. 🔹 ReturnType, Parameters, Awaited</h1>
+<h2 id="-konsep-4">🧠 Konsep</h2>
+<p>Utility untuk mengambil type dari function.</p>
+<hr>
+<h3 id="-returntype">🔸 ReturnType</h3>
+<pre><code class="language-ts"><span class="hljs-keyword">function</span> <span class="hljs-title function_">getUser</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> { <span class="hljs-attr">id</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Audy&#x27;</span> };
+}
+
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">User</span> = <span class="hljs-title class_">ReturnType</span>&lt;<span class="hljs-keyword">typeof</span> getUser&gt;;
+</code></pre>
+<hr>
+<h3 id="-parameters">🔸 Parameters</h3>
+<pre><code class="language-ts"><span class="hljs-keyword">function</span> <span class="hljs-title function_">login</span>(<span class="hljs-params">email: <span class="hljs-built_in">string</span>, password: <span class="hljs-built_in">string</span></span>) {}
+
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">LoginParams</span> = <span class="hljs-title class_">Parameters</span>&lt;<span class="hljs-keyword">typeof</span> login&gt;;
+</code></pre>
+<hr>
+<h3 id="-awaited">🔸 Awaited</h3>
+<pre><code class="language-ts"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">fetchData</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> { <span class="hljs-attr">data</span>: <span class="hljs-string">&#x27;ok&#x27;</span> };
+}
+
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Result</span> = <span class="hljs-title class_">Awaited</span>&lt;<span class="hljs-title class_">ReturnType</span>&lt;<span class="hljs-keyword">typeof</span> fetchData&gt;&gt;;
+</code></pre>
+<hr>
+<h2 id="-challenge-4">✅ Challenge</h2>
+<pre><code class="language-ts"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">getPosts</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> [{ <span class="hljs-attr">id</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">title</span>: <span class="hljs-string">&#x27;Hello&#x27;</span> }];
+}
+</code></pre>
+<h3 id="️-jawaban-4">✔️ Jawaban</h3>
+<pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Posts</span> = <span class="hljs-title class_">Awaited</span>&lt;<span class="hljs-title class_">ReturnType</span>&lt;<span class="hljs-keyword">typeof</span> getPosts&gt;&gt;;
+
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Post</span> = <span class="hljs-title class_">Posts</span>[<span class="hljs-built_in">number</span>];
+</code></pre>
+<hr>
+<h1 id="-final-challenge--combine-all">🎯 Final Challenge — Combine All</h1>
+<h2 id="-goal">🧠 Goal</h2>
+<p>Buat reusable API helper dengan generic.</p>
+<hr>
+<h3 id="️-jawaban-5">✔️ Jawaban</h3>
+<pre><code class="language-ts"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> fetchApi&lt;T&gt;(<span class="hljs-attr">url</span>: <span class="hljs-built_in">string</span>): <span class="hljs-title class_">Promise</span>&lt;T&gt; {
+  <span class="hljs-keyword">const</span> res = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(url);
+  <span class="hljs-keyword">return</span> res.<span class="hljs-title function_">json</span>();
+}
+</code></pre>
+<hr>
+<h3 id="-usage">🔸 Usage</h3>
+<pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">Post</span> = { <span class="hljs-attr">id</span>: <span class="hljs-built_in">number</span>; <span class="hljs-attr">title</span>: <span class="hljs-built_in">string</span> };
+
+<span class="hljs-keyword">const</span> posts = <span class="hljs-keyword">await</span> fetchApi&lt;<span class="hljs-title class_">Post</span>[]&gt;(<span class="hljs-string">&#x27;/posts&#x27;</span>);
+</code></pre>
+<hr>
+<h3 id="-bonus-apiresponse">🔸 Bonus: ApiResponse</h3>
+<pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">ApiResponse</span>&lt;T&gt; = {
+  <span class="hljs-attr">data</span>: T;
+  <span class="hljs-attr">status</span>: <span class="hljs-built_in">number</span>;
+};
+</code></pre>
+<hr>
+<h3 id="-combine-dengan-awaited">🔸 Combine dengan Awaited</h3>
+<pre><code class="language-ts"><span class="hljs-keyword">type</span> <span class="hljs-title class_">PostsResponse</span> = <span class="hljs-title class_">Awaited</span>&lt;<span class="hljs-title class_">ReturnType</span>&lt;<span class="hljs-keyword">typeof</span> fetchApi&lt;<span class="hljs-title class_">ApiResponse</span>&lt;<span class="hljs-title class_">Post</span>[]&gt;&gt;&gt;&gt;;
+</code></pre>
+<hr>
+<h1 id="-tips">💡 Tips</h1>
+<ul>
+<li>Fokus ke <strong>real use case (API, form, state)</strong></li>
+<li>Gunakan TypeScript untuk bantu <strong>hindari bug</strong></li>
+<li>Biasakan baca error TypeScript → itu insight penting</li>
+</ul>
+<hr>
+<h1 id="-next-step">🧪 Next Step</h1>
+<ul>
+<li>Integrasi dengan React (React Query / Zustand)</li>
+<li>Type-safe API layer</li>
+<li>Advanced patterns (infer, distributive conditional types)</li>
+</ul>
+<hr>
+<p>🔥 Happy coding!</p>
+
+            
+            
+        </body>
+        </html>
